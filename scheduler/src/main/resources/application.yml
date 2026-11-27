@@ -1,0 +1,97 @@
+spring:
+  application:
+     name: insight-schedule
+  datasource:
+    url: jdbc:mysql://${quartz.db.host}:3306/${quartz.db.schema}?autoReconnect=true&useLegacyDatetimeCode=false&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${quartz.db.username}
+    password: ${quartz.db.password}
+    hikari:
+      pool-name: quartzDBPool
+      maximum-pool-size: 2
+      minimum-idle: 2
+      idle-timeout: 1200000
+      connection-test-query: SELECT 1
+      max-lifetime: 3600000
+      connection-timeout: 30000
+  quartz:
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceName: MaskingScheduler
+            instanceId: AUTO
+            jmx.export: true
+          jobStore:
+            class: org.quartz.impl.jdbcjobstore.JobStoreTX
+            driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate
+            useProperties: false
+          threadPool:
+            class: org.quartz.simpl.SimpleThreadPool
+    jdbc:
+      initialize-schema: never
+    scheduler-name: masking-scheduler
+  flyway:
+    check-location: true
+    baseline-on-migrate: true
+  mail:
+    # host: ${DOCKER_HOST_INTERNAL:localhost}
+    # port: 1025
+    host: smtp1-tmh2.it.pccwglobal.com
+    port: 25
+
+management:
+  endpoint:
+    env:
+      enabled: true
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    mail:
+      enabled: false      
+
+spring.insight-datasource:
+  url: jdbc:mysql://${insight.db.host}:3306/${insight.db.schema}?autoReconnect=true&useLegacyDatetimeCode=false&serverTimezone=UTC&useSSL=false
+  username: ${insight.db.username}
+  password: ${insight.db.password}
+  hikari:
+    pool-name: insightDBPool    
+    maximum-pool-size: 2
+    minimum-idle: 2
+    idle-timeout: 1200000
+    connection-test-query: SELECT 1
+    max-lifetime: 3600000
+    connection-timeout: 30000
+
+logging:
+  level:
+    com.pccw.schedule: debug
+
+quartz:
+  db:
+    host: ${DOCKER_HOST_INTERNAL:localhost}
+    username: quartz
+    password: quartz
+    schema: quartzDb
+
+insight:
+  db:
+    host: 172.26.19.12
+    schema: WebHynet
+    username: uksitdeveloper
+    password: Migrate_LDN_2021
+
+
+masking:
+  job:
+    cron:
+      expression: 0 5 0 1 * ?  # 00:05 on 1st every month
+    name: "Masking" 
+    cat:
+      staff: "Staff"
+
+mail:
+  from: insight-noreply-sit@pccwglobal.com

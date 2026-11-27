@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <style>
+            label {
+                font-weight: bolder;
+            }
+        </style>
+    </head>
+    <body>
+        <div th:if="${report.getErrors().size() == 0}">
+            <h3>GDPR masking Summary Report</h3>
+            <p>
+                <label>Execution date & time:</label>
+                <span th:text="${#temporals.format(report.getExecutionDateTime(), 'dd-MMM-yyyy HH:mm z').toUpperCase()}"></span>
+            </p>
+            <p>
+                <label>Total masking records:</label>
+                <span th:text="${report.getTotal()}"></span>
+            </p>
+            <p>
+                <label>Staff who left our company over </label>
+                <span th:text="${report.getPeriod().getYears()}"></span>
+                <label> years </label>
+                <span th:if="${report.getPeriod().getMonths() > 0}">
+                	<label>and </label>
+                	<span th:text="${report.getPeriod().getMonths()}"></span>
+                	<label> months </label>
+                </span>
+                <label>before</label>
+                <span th:text="${#temporals.format(report.getDateQuit(), 'MMM-yyyy').toUpperCase()}"></span>
+                <label>, the related information are masked.</label>
+            </p>
+        </div>
+        <br><br>
+        
+        <div th:if="${report.getErrors().size() > 0}">
+            <h3>GDPR masking Summary Report</h3>
+            <p>
+                <label>Execution date & time:</label>
+                <span th:text="${#temporals.format(report.getExecutionDateTime(), 'dd-MMM-yyyy HH:mm z').toUpperCase()}"></span>
+            </p>
+            <table border=1>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Name</th>
+                        <th>Failed Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="error, iStat: ${report.getErrors()}">
+                        <td><span th:text="${error.getType()}"></span></td>
+                        <td><span th:text="${error.getKey()}"> </span></td>
+                        <td><span th:text="${error.getReason()}"> </span></td>
+                    </tr>
+                </tbody>   
+            </table>
+        </div>
+    </body>
+</html>

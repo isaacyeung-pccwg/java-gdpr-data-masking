@@ -1,0 +1,31 @@
+logging:
+  level:
+    com.pccw.schedule: debug
+
+quartz:
+  db:
+    host: quartz-db
+    username: quartz
+    password: '{cipher}AgBQFKi6YoLidOcI792+w6NM5ad6qDLjqKP7vmUC+IvD1oDJvQsO28B+GpqW3G5YuKA1oEzxjzFMF4T1T/NPob59/t+9GfGOyAwhY4x6i4+GSVb/o2rOBAbLlCyzO3LeKAckaOM+nXdg/bP0D5QAiWcZ0nxpmqLYcXgElVpbBHb4n+1WSwq1kadc5wwOF0GxaKQMoYvfl7jEFgweb4mz/h4B8+FfE6/giPQhaFG7HdIhZsDQpL6Ue05sJg8xwq65kArF9tU/Oxb4xl75QnN3BRFB3kM7XTG+zwbKvGz4Xa8QqV6cnJzpcfso+PQyxAnU2WptZyMzyNhUk8glijYPf4xBy2tHmzSISGIf3jgxb/jOlArFobYsIZts9w6nHIsCqkO5vbojecVt8tZgWZXe/gyal21w3j9M5jZrtoZsdlYLR2wrHcC6yyiIGI3LouqwJ4GYD8IKX+gf0DlvzDtk7vHtujp2y9i64wTDh00d0GmBe67JO7cgfu55vPYrMwI536u/jW93w+QrjqVS17W+aa6skH7y9vn5ulpjkfLzQoUaH5ASGqsAP/x5kqkdOxIrSs4nJcgEEwVGiIdpaYyM+oyaTfDQqNZMRqBApkIxMFsedyd4sbggzZTFVLAlsfD3j06EXAbEAjpG1wb77CJuqwJhv0Aq5ldbVbMLzMPpCo459wRDVnpJMM7wqB1YmTt4e/npWOIcUH9KKEArqprZ4lIJtM13y5kuevbsP/sUPNxcWg=='
+    schema: quartzDb
+
+insight:
+  db:
+    host: sit-indb.bss.pccwglobal.com
+    schema: WebHynet
+    username: devdcningdpr
+    password: '{cipher}AgADO9LbB4blwwRQ1ByyAjTypK9cbArNiE3r+jkr/Zc896h8azCa40JiX4z01zbPdT0NaUGq3rXRLblj3JIB29luOwZczCTdFRTwSJ8qHAg8gEB2QngScwLQsx948snszD+ftzKuJ8aU4KsjXAEOxdkOE4smEueiZ0Wf33hQRpwDAvwzWUGj5bXaTHlX9N/ZxP1W4XUT5CKuHbzTRH1lsy5QtKFO9fF2KD6uCQEwK2Ev/ucNoOr7GDzEHDXJL4gD36i7wueBZ4gULBDw8RsoUKIqiXH252FNqdixewVEbIIekHZ+eNq/aVTJN+bgUZW8UPQbHzoD7QjzFERdtl4eHqvTnyoI0UF36HEESOdkRk1sVfbM9I0i89WFTdvW3ubVj9wrhZl0rn8CtSF02h8QX3hK40J7j4GDjO302l5j4jywKmkW4D8UbXLMNKHud+xppitmeWo/kXrGLdanQyv5XI02IeCwhkeXvbDitlgGE9OjmTD9aJIHOaQtyrcizFJfYJkXN288bFzrRp/GoJmskVsijZx8AYq6LjqAjcAi/4Q3W0wutx23kHh05jnkDqavvj2amu6NpFPSGmk6SCv4uLOTLwek0hc7Qy1AzcmGrLeITPh3IGZMQZGaofVFspwsfdXUyJeNWpwQtZMefnLsLb2h2I5qGxxYZK62g1p/Lz5ion3/yOarXC1lztGrc+2wf6Pt/zNYTszuJrnJHZdjrDFVn06SIq4jUfu9zFucgVPjuw=='
+
+masking:
+  job:
+    cron:
+      expression: 0 5 0 1 * ?  # 00:05 on 1st every month
+    name: "Masking" 
+
+mail:
+  from: insight-noreply-sit@pccwglobal.com
+
+spring:
+  mail:
+    host: smtp.it.pccwglobal.com
+    port: 25
